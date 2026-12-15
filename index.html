@@ -12,7 +12,7 @@
       --ink: #202e3a;
       --rose: #d96484;
       --gold: #c69835;
-      --glass: rgba(255, 252, 249, 0.8);
+      --glass: rgba(255, 252, 249, 0.82);
     }
 
     * {
@@ -110,7 +110,6 @@
       margin-bottom: 18px;
     }
 
-    /* Свиток с картинкой */
     .scroll-wrap {
       margin-bottom: 20px;
       background: rgba(255, 255, 255, 0.68);
@@ -231,28 +230,36 @@
     }
 
     .panel.show {
-      max-height: 520px;
+      max-height: 600px;
       opacity: 1;
       margin-top: 14px;
     }
 
     .box {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(198, 152, 53, 0.45);
       border-radius: 20px;
-      padding: 18px;
+      padding: 20px;
     }
 
     .box-title {
       font-family: 'Marck Script', cursive;
       font-size: 1.85rem;
       color: var(--rose);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .box p {
       font-size: 1.2rem;
-      line-height: 1.58;
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+
+    .sign {
+      font-style: italic;
+      font-weight: 600;
+      color: #7c3b53;
+      margin-bottom: 0 !important;
     }
 
     .omikuji-tag {
@@ -266,10 +273,9 @@
       font-size: 1.05rem;
     }
 
-    /* Музыкальный блок */
     .music-box {
       margin-top: 18px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(217, 100, 132, 0.28);
       border-radius: 20px;
       padding: 16px;
@@ -282,6 +288,7 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .music-title {
@@ -299,7 +306,6 @@
     .music-controls {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .music-btn {
@@ -315,7 +321,7 @@
     }
 
     .music-btn.secondary {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #202e3a;
       border: 1px solid rgba(32, 46, 58, 0.2);
     }
@@ -340,7 +346,6 @@
     <div class="name-ru">Констанция</div>
     <div class="name-jp">コンスタンツィア</div>
 
-    <!-- Свиток с картинкой -->
     <div class="scroll-wrap">
       <button id="scrollToggle" class="scroll-bar" type="button">
         <span>📜 Акварельный свиток-образец</span>
@@ -349,14 +354,14 @@
       <div id="scrollBody" class="scroll-body">
         <div class="scroll-rod"></div>
         <div class="scroll-paper">
-          <img src="invitation.png" alt="Акварельный свиток с карпами кои и сакурой" />
+          <img src="invitation.jpg" alt="Акварельный свиток с карпами кои и сакурой" />
         </div>
         <div class="scroll-rod"></div>
       </div>
     </div>
 
     <p class="lead">
-      Среди розовых лепестков сакуры, плавных волн и огней вечернего города спрятан праздничный сюрприз.
+      Среди розовых лепестков сакуры, плавных волн и огней вечернего города спрятан праздничный сюрприз от самых любящих людей.
     </p>
 
     <div class="actions">
@@ -368,10 +373,14 @@
       <div class="box">
         <div class="box-title">С днем рождения, Констанция!!!</div>
         <p>
-          Пусть этот год будет ярким, стильным и вдохновляющим — как весенняя сакура,
-          грациозные карпы кои и огни большого города в любимом сити-попе. Смелых идей,
-          верных друзей и поводов радоваться каждый день! ✨
+          Наша любимая, нежная и удивительная девочка! Тебе уже 12 — ты становишься такой взрослой,
+          яркой и талантливой, но для нас навсегда остаёшься нашим главным солнышком и чудом.
         </p>
+        <p>
+          Пусть у тебя всегда хватает тепла, вдохновения, весёлых друзей и маленьких радостей каждый день,
+          а любая мечта обязательно находит дорогу к тебе. Мы очень-очень тебя любим и гордимся тобой! 💖🌸
+        </p>
+        <p class="sign">С безграничной любовью, мама и папа</p>
       </div>
     </section>
 
@@ -382,7 +391,6 @@
       </div>
     </section>
 
-    <!-- Фоновая музыка -->
     <section class="music-box" aria-label="Фоновая музыка">
       <div class="music-top">
         <div>
@@ -396,7 +404,7 @@
       </div>
       <audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
       <div id="musicStatus" class="music-status">
-        Загрузите скачанный аудиофайл в репозиторий под именем <code>music.mp3</code> — он будет играть по кругу на фоне. Если файла пока нет, включится мягкая фоновая мелодия.
+        Нажмите «Играть», чтобы включить music.mp3 (если файл не воспроизводится, автоматически включится мелодия-шкатулка).
       </div>
     </section>
   </main>
@@ -430,7 +438,6 @@
 
     for (let i = 0; i < 24; i++) petals.push(makePetal(true));
 
-    // Плавающие карпы кои по экрану
     const kois = [
       {
         x: w * 0.18,
@@ -471,7 +478,6 @@
         koi.x += Math.cos(koi.angle) * koi.speed;
         koi.y += Math.sin(koi.angle) * koi.speed;
 
-        // Плавный разворот у краёв экрана
         let desiredAngle = koi.angle;
         if (koi.x < margin) desiredAngle = 0;
         else if (koi.x > w - margin) desiredAngle = Math.PI;
@@ -496,7 +502,6 @@
       ctx.scale(koi.scale, koi.scale);
       ctx.globalAlpha = 0.78;
 
-      // Хвостовой плавник
       ctx.save();
       ctx.translate(-34, 0);
       ctx.rotate(wag * 0.28);
@@ -509,14 +514,12 @@
       ctx.fill();
       ctx.restore();
 
-      // Боковые плавники
       ctx.fillStyle = 'rgba(255, 238, 243, 0.72)';
       ctx.beginPath();
       ctx.ellipse(4, -15 + wag * 1.5, 11, 5, -0.5, 0, Math.PI * 2);
       ctx.ellipse(4, 15 - wag * 1.5, 11, 5, 0.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Тело карпа кои
       ctx.fillStyle = '#fffaf5';
       ctx.strokeStyle = 'rgba(217, 100, 132, 0.25)';
       ctx.lineWidth = 1.2;
@@ -528,7 +531,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Пятна на спинке
       ctx.fillStyle = koi.spotColor;
       ctx.beginPath();
       ctx.ellipse(12, -3, 11, 6.5, -0.2, 0, Math.PI * 2);
@@ -539,7 +541,6 @@
       ctx.ellipse(-11, 3, 10, 5.5, 0.25, 0, Math.PI * 2);
       ctx.fill();
 
-      // Глазки
       ctx.fillStyle = '#24303c';
       ctx.beginPath();
       ctx.arc(24, -5.5, 1.8, 0, Math.PI * 2);
@@ -582,7 +583,6 @@
 
     function loop(time = 0) {
       ctx.clearRect(0, 0, w, h);
-
       updateKois(time);
 
       for (const p of petals) {
@@ -615,7 +615,6 @@
     }
     requestAnimationFrame(loop);
 
-    // Свиток
     const scrollToggle = document.getElementById('scrollToggle');
     const scrollBody = document.getElementById('scrollBody');
     const scrollArrow = document.getElementById('scrollArrow');
@@ -624,7 +623,6 @@
       scrollArrow.textContent = open ? 'Свернуть ▲' : 'Развернуть ▼';
     });
 
-    // Поздравление
     const wishBtn = document.getElementById('wishBtn');
     const wishPanel = document.getElementById('wishPanel');
     wishBtn.addEventListener('click', () => {
@@ -633,7 +631,6 @@
       if (open) burst(w * 0.5, h * 0.42);
     });
 
-    // Омикудзи
     const omikujiBtn = document.getElementById('omikujiBtn');
     const omikujiPanel = document.getElementById('omikujiPanel');
     const omikujiBadge = document.getElementById('omikujiBadge');
@@ -662,7 +659,6 @@
       burst(w * 0.5, h * 0.5);
     });
 
-    // Фоновая музыка (mp3 из репозитория или запасная мелодия)
     const bgAudio = document.getElementById('bgAudio');
     const toggleMusicBtn = document.getElementById('toggleMusicBtn');
     const stopMusicBtn = document.getElementById('stopMusicBtn');
@@ -671,12 +667,14 @@
     let audioCtx = null;
     let synthTimer = null;
     let isPlaying = false;
+    let usingSynth = false;
 
     function stopSynth() {
       if (synthTimer) {
         clearInterval(synthTimer);
         synthTimer = null;
       }
+      usingSynth = false;
     }
 
     function startSynthFallback() {
@@ -686,6 +684,7 @@
       if (!audioCtx) audioCtx = new AudioContextClass();
       if (audioCtx.state === 'suspended') audioCtx.resume();
 
+      usingSynth = true;
       const notes = [523.25, 659.25, 783.99, 987.77, 880.0, 783.99];
       let step = 0;
 
@@ -699,7 +698,7 @@
         osc.frequency.setValueAtTime(freq, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
 
         osc.connect(gain);
@@ -712,18 +711,25 @@
       synthTimer = setInterval(playNote, 380);
     }
 
-    toggleMusicBtn.addEventListener('click', () => {
+    bgAudio.addEventListener('error', () => {
+      if (isPlaying && !usingSynth) {
+        startSynthFallback();
+        musicStatus.textContent = 'Не удалось проиграть music.mp3 (проверьте, что файл открывается в GitHub как аудио) — включена мелодия-шкатулка.';
+      }
+    });
+
+    toggleMusicBtn.addEventListener('click', async () => {
       if (!isPlaying) {
-        bgAudio.play().then(() => {
-          isPlaying = true;
-          toggleMusicBtn.textContent = '❚❚ Пауза';
+        isPlaying = true;
+        toggleMusicBtn.textContent = '❚❚ Пауза';
+        try {
+          await bgAudio.play();
+          stopSynth();
           musicStatus.textContent = 'Играет фоновый трек music.mp3';
-        }).catch(() => {
-          isPlaying = true;
-          toggleMusicBtn.textContent = '❚❚ Пауза';
+        } catch (err) {
           startSynthFallback();
-          musicStatus.textContent = 'Файл music.mp3 ещё не загружен в репозиторий — звучит мягкая фоновая мелодия.';
-        });
+          musicStatus.textContent = 'Трек music.mp3 не запустился в браузере — звучит мелодия-шкатулка.';
+        }
       } else {
         isPlaying = false;
         bgAudio.pause();
