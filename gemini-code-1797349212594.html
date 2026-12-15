@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Констанция · 12 лет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #202e3a;
+      --rose: #d96484;
+      --gold: #c69835;
+      --glass: rgba(255, 252, 249, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 16% 16%, rgba(255, 198, 218, 0.85), transparent 46%),
+        radial-gradient(circle at 85% 20%, rgba(164, 228, 232, 0.86), transparent 48%),
+        radial-gradient(circle at 78% 85%, rgba(212, 194, 247, 0.78), transparent 48%),
+        radial-gradient(circle at 20% 86%, rgba(165, 224, 214, 0.82), transparent 50%),
+        linear-gradient(155deg, #f6fbfc 0%, #eaf6f7 52%, #fbf0f6 100%);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 490px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 30px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(32, 46, 58, 0.14),
+        0 0 0 1px rgba(217, 100, 132, 0.18);
+      animation: popIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(198, 152, 53, 0.5);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .badge .jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.9rem;
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    .name-ru {
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(2.3rem, 7vw, 3rem);
+      line-height: 1.1;
+      color: #192632;
+    }
+
+    .name-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.18em;
+      color: #546776;
+      margin-top: 3px;
+      margin-bottom: 18px;
+    }
+
+    /* Свиток с картинкой */
+    .scroll-wrap {
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(198, 152, 53, 0.45);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .scroll-bar {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      background: linear-gradient(90deg, rgba(255, 232, 240, 0.9), rgba(226, 246, 248, 0.9));
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scroll-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease, opacity 0.55s ease, padding 0.5s ease;
+      padding: 0 14px;
+    }
+
+    .scroll-body.open {
+      max-height: 540px;
+      opacity: 1;
+      padding: 14px;
+    }
+
+    .scroll-rod {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b8892b, #f3d488, #b8892b);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .scroll-paper {
+      background: #fffdf9;
+      border-left: 2px solid rgba(198, 152, 53, 0.35);
+      border-right: 2px solid rgba(198, 152, 53, 0.35);
+      padding: 10px;
+    }
+
+    .scroll-paper img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .scroll-hint {
+      font-size: 0.98rem;
+      color: #5c6f7e;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .lead {
+      font-size: 1.24rem;
+      line-height: 1.55;
+      color: #2c3d4b;
+      margin-bottom: 18px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f07d9c 0%, #cf5579 55%, #b8446c 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(207, 85, 121, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(207, 85, 121, 0.42);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 152, 53, 0.55);
+      background: rgba(255, 255, 255, 0.85);
+      color: #5c4519;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff6e0;
+      transform: translateY(-1px);
+    }
+
+    .panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease, opacity 0.55s ease, margin-top 0.5s ease;
+      margin-top: 0;
+    }
+
+    .panel.show {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(198, 152, 53, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .box-title {
+      font-family: 'Marck Script', cursive;
+      font-size: 1.8rem;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+
+    .box p {
+      font-size: 1.2rem;
+      line-height: 1.58;
+    }
+
+    .omikuji-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(217, 100, 132, 0.14);
+      color: #a83b5c;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* Музыкальный блок */
+    .music-box {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 100, 132, 0.28);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .music-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .music-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1d2b37;
+    }
+
+    .music-artist {
+      font-size: 1rem;
+      color: #5a6d7c;
+      font-style: italic;
+    }
+
+    .track-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .track-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(217, 100, 132, 0.25);
+      background: rgba(255, 250, 252, 0.9);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .track-btn:hover,
+    .track-btn.active {
+      background: #ffe6ee;
+      border-color: var(--rose);
+    }
+
+    .music-note {
+      font-size: 0.96rem;
+      color: #566978;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="card">
+    <div class="badge">
+      <span>12 лет</span>
+      <span>·</span>
+      <span class="jp">お誕生日おめでとう</span>
+    </div>
+
+    <div class="name-ru">Констанция</div>
+    <div class="name-jp">コンスタンツィア</div>
+
+    <!-- Свиток с картинкой -->
+    <div class="scroll-wrap">
+      <button id="scrollToggle" class="scroll-bar" type="button">
+        <span>📜 Акварельный свиток-образец</span>
+        <span id="scrollArrow">Развернуть ▼</span>
+      </button>
+      <div id="scrollBody" class="scroll-body">
+        <div class="scroll-rod"></div>
+        <div class="scroll-paper">
+          <img src="invitation.png" alt="Акварельный свиток с карпами кои и сакурой" />
+          <div class="scroll-hint">
+            Загрузите картинку в репозиторий как <code>invitation.png</code> — и она развернётся прямо здесь.
+          </div>
+        </div>
+        <div class="scroll-rod"></div>
+      </div>
+    </div>
+
+    <p class="lead">
+      Среди розовых лепестков сакуры, водных волн и огней вечернего города спрятан праздничный сюрприз к 12-летию.
+    </p>
+
+    <div class="actions">
+      <button id="wishBtn" class="btn-main" type="button">Открыть поздравление</button>
+      <button id="omikujiBtn" class="btn-secondary" type="button">🎐 Вытянуть предсказание омикудзи</button>
+    </div>
+
+    <section id="wishPanel" class="panel" aria-live="polite">
+      <div class="box">
+        <div class="box-title">С Днём Рождения, 12!</div>
+        <p>
+          Пусть этот год будет ярким, стильным и вдохновляющим — как весенняя сакура,
+          грациозные карпы кои и огни большого города в любимом сити-попе. Смелых идей,
+          верных друзей и поводов радоваться каждый день! ✨
+        </p>
+      </div>
+    </section>
+
+    <section id="omikujiPanel" class="panel" aria-live="polite">
+      <div class="box">
+        <div id="omikujiBadge" class="omikuji-tag">大吉 · Большая удача</div>
+        <p id="omikujiText"></p>
+      </div>
+    </section>
+
+    <!-- Музыка в стиле Yasuha / Fly-Day Chinatown -->
+    <section class="music-box" aria-label="Музыка к открытке">
+      <div class="music-head">
+        <div>
+          <div class="music-title">🎵 Музыкальное настроение</div>
+          <div class="music-artist">Вдохновлено Yasuha · «Fly-Day Chinatown» и сити-попом</div>
+        </div>
+        <button id="stopAudioBtn" class="btn-secondary" style="width:auto;padding:7px 14px;font-size:1rem;" type="button">
+          Стоп
+        </button>
+      </div>
+
+      <div class="track-list">
+        <!-- Если добавите свои mp3 в репозиторий, просто пропишите путь в data-src -->
+        <button class="track-btn" data-src="" data-synth="citypop" type="button">
+          <span>1. Fly-Day Chinatown — Yasuha (вайб)</span>
+          <span>▶</span>
+        </button>
+        <button class="track-btn" data-src="" data-synth="chime" type="button">
+          <span>2. Другие треки Yasuha (мелодия-шкатулка)</span>
+          <span>▶</span>
+        </button>
+      </div>
+
+      <audio id="audioPlayer" preload="none"></audio>
+      <p class="music-note">
+        Чтобы звучали настоящие записи певицы Yasuha, загрузите в репозиторий свои <code>.mp3</code>-файлы (например, <code>chinatown.mp3</code>) и укажите их в <code>data-src</code> у кнопок выше.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const petals = [];
+    const particles = [];
+
+    function makePetal(randomY = true) {
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -20,
+        r: 6 + Math.random() * 8,
+        vy: 0.75 + Math.random() * 1.1,
+        vx: -0.4 + Math.random() * 0.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        color: Math.random() > 0.4 ? 'rgba(245, 158, 187, 0.85)' : 'rgba(255, 214, 228, 0.9)'
+      };
+    }
+
+    for (let i = 0; i < 30; i++) petals.push(makePetal(true));
+
+    function burst(cx = w / 2, cy = h / 2) {
+      const palette = ['#f48fb1', '#ffd54f', '#80deea', '#ce93d8', '#ff9e80', '#a5d6a7'];
+      for (let i = 0; i < 60; i++) {
+        const angle = (Math.PI * 2 * i) / 60 + Math.random() * 0.2;
+        const speed = 2 + Math.random() * 6;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.3,
+          size: 2.5 + Math.random() * 4,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.012,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -p.r);
+      ctx.bezierCurveTo(p.r * 0.9, -p.r * 0.4, p.r * 0.8, p.r * 0.8, 0, p.r);
+      ctx.bezierCurveTo(-p.r * 0.8, p.r * 0.8, -p.r * 0.9, -p.r * 0.4, 0, -p.r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.y * 0.015) * 0.45;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > h + 24) Object.assign(p, makePetal(false));
+        drawPetal(p);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.075;
+        pt.alpha -= pt.decay;
+        if (pt.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.alpha);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Свиток
+    const scrollToggle = document.getElementById('scrollToggle');
+    const scrollBody = document.getElementById('scrollBody');
+    const scrollArrow = document.getElementById('scrollArrow');
+    scrollToggle.addEventListener('click', () => {
+      const open = scrollBody.classList.toggle('open');
+      scrollArrow.textContent = open ? 'Свернуть ▲' : 'Развернуть ▼';
+    });
+
+    // Поздравление
+    const wishBtn = document.getElementById('wishBtn');
+    const wishPanel = document.getElementById('wishPanel');
+    wishBtn.addEventListener('click', () => {
+      const open = wishPanel.classList.toggle('show');
+      wishBtn.textContent = open ? 'Скрыть поздравление' : 'Открыть поздравление';
+      if (open) burst(w * 0.5, h * 0.42);
+    });
+
+    // Омикудзи
+    const omikujiBtn = document.getElementById('omikujiBtn');
+    const omikujiPanel = document.getElementById('omikujiPanel');
+    const omikujiBadge = document.getElementById('omikujiBadge');
+    const omikujiText = document.getElementById('omikujiText');
+
+    const fortunes = [
+      {
+        tag: '大吉 · Супер-удача',
+        text: 'Весь 12-й год будет звучать как классный сити-поп: яркие огни, неожиданные везения и море хорошего настроения!'
+      },
+      {
+        tag: '中吉 · Гармония и вдохновение',
+        text: 'Карпы кои подсказывают: впереди ждёт крутая идея или творческий сюрприз, который захочется воплотить сразу.'
+      },
+      {
+        tag: '吉 · Праздничный драйв',
+        text: 'Пусть каждый вечер будет наполнен смехом, уютной музыкой и приятными подарками судьбы.'
+      }
+    ];
+
+    omikujiBtn.addEventListener('click', () => {
+      const item = fortunes[Math.floor(Math.random() * fortunes.length)];
+      omikujiBadge.textContent = item.tag;
+      omikujiText.textContent = item.text;
+      omikujiPanel.classList.add('show');
+      burst(w * 0.5, h * 0.5);
+    });
+
+    // Аудио / синтезатор
+    let audioCtx = null;
+    let synthTimer = null;
+    const audioPlayer = document.getElementById('audioPlayer');
+    const trackBtns = document.querySelectorAll('.track-btn');
+    const stopAudioBtn = document.getElementById('stopAudioBtn');
+
+    function stopAllMusic() {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      trackBtns.forEach((b) => b.classList.remove('active'));
+    }
+
+    function startSynth(mode) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const patterns = {
+        citypop: [523.25, 659.25, 783.99, 987.77, 880.0, 783.99],
+        chime: [587.33, 659.25, 880.0, 987.77, 1174.66]
+      };
+      const notes = patterns[mode] || patterns.chime;
+      let step = 0;
+
+      const playStep = () => {
+        const freq = notes[step % notes.length];
+        step += 1;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = mode === 'citypop' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      };
+
+      playStep();
+      synthTimer = setInterval(playStep, 360);
+    }
+
+    trackBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-src');
+        const synth = btn.getAttribute('data-synth');
+        stopAllMusic();
+        btn.classList.add('active');
+
+        if (src) {
+          audioPlayer.src = src;
+          audioPlayer.play().catch(() => startSynth(synth));
+        } else {
+          startSynth(synth);
+        }
+      });
+    });
+
+    stopAudioBtn.addEventListener('click', stopAllMusic);
+  </script>
+</body>
+</html>
