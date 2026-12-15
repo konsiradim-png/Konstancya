@@ -13,6 +13,9 @@
       --rose: #d96484;
       --gold: #c69835;
       --glass: rgba(255, 252, 249, 0.82);
+      --glow-a: rgba(255, 198, 218, 0.88);
+      --glow-b: rgba(164, 228, 232, 0.88);
+      --glow-c: rgba(212, 194, 247, 0.82);
     }
 
     * {
@@ -30,11 +33,18 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 16% 16%, rgba(255, 198, 218, 0.85), transparent 46%),
-        radial-gradient(circle at 85% 20%, rgba(164, 228, 232, 0.86), transparent 48%),
-        radial-gradient(circle at 78% 85%, rgba(212, 194, 247, 0.78), transparent 48%),
-        radial-gradient(circle at 20% 86%, rgba(165, 224, 214, 0.82), transparent 50%),
+        radial-gradient(circle at 16% 16%, var(--glow-a), transparent 48%),
+        radial-gradient(circle at 85% 20%, var(--glow-b), transparent 50%),
+        radial-gradient(circle at 78% 85%, var(--glow-c), transparent 50%),
+        radial-gradient(circle at 20% 86%, rgba(165, 224, 214, 0.84), transparent 52%),
         linear-gradient(155deg, #f6fbfc 0%, #eaf6f7 52%, #fbf0f6 100%);
+      transition: filter 0.5s ease;
+    }
+
+    body.festive-mood {
+      --glow-a: rgba(255, 175, 206, 0.95);
+      --glow-b: rgba(255, 226, 150, 0.9);
+      --glow-c: rgba(168, 232, 236, 0.92);
     }
 
     #fx-canvas {
@@ -42,7 +52,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      pointer-events: auto;
       z-index: 1;
     }
 
@@ -50,28 +60,26 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       background: var(--glass);
       backdrop-filter: blur(13px);
       -webkit-backdrop-filter: blur(13px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 30px;
       padding: 34px 24px;
       text-align: center;
       box-shadow:
-        0 24px 60px rgba(32, 46, 58, 0.14),
-        0 0 0 1px rgba(217, 100, 132, 0.18);
-      animation: popIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+        0 24px 60px rgba(32, 46, 58, 0.15),
+        0 0 0 1px rgba(217, 100, 132, 0.2);
+      animation: cardFloat 6s ease-in-out infinite;
     }
 
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.97);
+    @keyframes cardFloat {
+      0%, 100% {
+        transform: translateY(0px);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+      50% {
+        transform: translateY(-7px);
       }
     }
 
@@ -81,10 +89,16 @@
       gap: 10px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(198, 152, 53, 0.5);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(198, 152, 53, 0.52);
       font-size: 1rem;
       margin-bottom: 12px;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 100, 132, 0.25); }
+      50% { box-shadow: 0 0 16px 3px rgba(217, 100, 132, 0.22); }
     }
 
     .badge .jp {
@@ -96,14 +110,14 @@
 
     .name-ru {
       font-family: 'Marck Script', cursive;
-      font-size: clamp(2.3rem, 7vw, 3rem);
+      font-size: clamp(2.4rem, 7vw, 3.1rem);
       line-height: 1.1;
       color: #192632;
     }
 
     .name-jp {
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       letter-spacing: 0.18em;
       color: #546776;
       margin-top: 3px;
@@ -111,8 +125,8 @@
     }
 
     .scroll-wrap {
-      margin-bottom: 20px;
-      background: rgba(255, 255, 255, 0.68);
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(198, 152, 53, 0.45);
       border-radius: 20px;
       overflow: hidden;
@@ -122,7 +136,7 @@
       width: 100%;
       padding: 11px 16px;
       border: none;
-      background: linear-gradient(90deg, rgba(255, 232, 240, 0.9), rgba(226, 246, 248, 0.9));
+      background: linear-gradient(90deg, rgba(255, 232, 240, 0.92), rgba(226, 246, 248, 0.92));
       color: var(--ink);
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.15rem;
@@ -170,16 +184,28 @@
     }
 
     .lead {
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       line-height: 1.55;
       color: #2c3d4b;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .actions {
       display: grid;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .actions-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .btn-main {
@@ -193,24 +219,24 @@
       font-size: 1.25rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 12px 26px rgba(207, 85, 121, 0.32);
+      box-shadow: 0 12px 26px rgba(207, 85, 121, 0.34);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-main:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 30px rgba(207, 85, 121, 0.42);
+      box-shadow: 0 16px 30px rgba(207, 85, 121, 0.45);
     }
 
     .btn-secondary {
       width: 100%;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(198, 152, 53, 0.55);
-      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(198, 152, 53, 0.58);
+      background: rgba(255, 255, 255, 0.88);
       color: #5c4519;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
@@ -225,26 +251,26 @@
       max-height: 0;
       opacity: 0;
       overflow: hidden;
-      transition: max-height 0.7s ease, opacity 0.55s ease, margin-top 0.5s ease;
+      transition: max-height 0.75s ease, opacity 0.55s ease, margin-top 0.5s ease;
       margin-top: 0;
     }
 
     .panel.show {
-      max-height: 600px;
+      max-height: 680px;
       opacity: 1;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(198, 152, 53, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(198, 152, 53, 0.48);
       border-radius: 20px;
       padding: 20px;
     }
 
     .box-title {
       font-family: 'Marck Script', cursive;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       color: var(--rose);
       margin-bottom: 10px;
     }
@@ -273,10 +299,21 @@
       font-size: 1.05rem;
     }
 
+    .secret-pill {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 213, 79, 0.35), rgba(244, 143, 177, 0.35));
+      color: #6c4610;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
     .music-box {
-      margin-top: 18px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(217, 100, 132, 0.28);
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(217, 100, 132, 0.3);
       border-radius: 20px;
       padding: 16px;
       text-align: left;
@@ -334,7 +371,7 @@
   </style>
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas>
+  <canvas id="fx-canvas" title="Кликните по фону или карпам кои, чтобы запустить волну и искры"></canvas>
 
   <main class="card">
     <div class="badge">
@@ -361,12 +398,15 @@
     </div>
 
     <p class="lead">
-      Среди розовых лепестков сакуры, плавных волн и огней вечернего города спрятан праздничный сюрприз от самых любящих людей.
+      По воде плавают большие карпы кои, кружат лепестки сакуры и прячутся маленькие праздничные сюрпризы. Попробуйте нажать на воду или рыбок!
     </p>
 
     <div class="actions">
       <button id="wishBtn" class="btn-main" type="button">Открыть поздравление</button>
-      <button id="omikujiBtn" class="btn-secondary" type="button">🎐 Вытянуть предсказание омикудзи</button>
+      <div class="actions-row">
+        <button id="omikujiBtn" class="btn-secondary" type="button">🎐 Предсказание омикудзи</button>
+        <button id="secretBtn" class="btn-secondary" type="button">✨ Тайный сюрприз-12</button>
+      </div>
     </div>
 
     <section id="wishPanel" class="panel" aria-live="polite">
@@ -388,6 +428,13 @@
       <div class="box">
         <div id="omikujiBadge" class="omikuji-tag">大吉 · Супер-удача</div>
         <p id="omikujiText"></p>
+      </div>
+    </section>
+
+    <section id="secretPanel" class="panel" aria-live="polite">
+      <div class="box">
+        <div class="secret-pill">🏮 Секретное пожелание · 12 уровень счастья</div>
+        <p id="secretText"></p>
       </div>
     </section>
 
@@ -421,146 +468,222 @@
     });
 
     const petals = [];
+    const sparkles = [];
     const particles = [];
+    const ripples = [];
 
     function makePetal(randomY = true) {
       return {
         x: Math.random() * w,
-        y: randomY ? Math.random() * h : -20,
-        r: 5.5 + Math.random() * 7.5,
+        y: randomY ? Math.random() * h : -24,
+        r: 6.5 + Math.random() * 8.5,
         vy: 0.65 + Math.random() * 1.05,
         vx: -0.35 + Math.random() * 0.7,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.025,
-        color: Math.random() > 0.4 ? 'rgba(245, 158, 187, 0.78)' : 'rgba(255, 214, 228, 0.85)'
+        color: Math.random() > 0.4 ? 'rgba(245, 158, 187, 0.82)' : 'rgba(255, 214, 228, 0.88)'
       };
     }
 
-    for (let i = 0; i < 24; i++) petals.push(makePetal(true));
+    for (let i = 0; i < 28; i++) petals.push(makePetal(true));
 
+    for (let i = 0; i < 26; i++) {
+      sparkles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 2.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.025 + Math.random() * 0.035
+      });
+    }
+
+    // Крупные, выразительные карпы кои
     const kois = [
       {
-        x: w * 0.18,
-        y: h * 0.25,
-        angle: 0.35,
-        speed: 1.05,
-        scale: 0.92,
+        x: w * 0.16,
+        y: h * 0.24,
+        angle: 0.32,
+        speed: 1.15,
+        scale: 1.65,
+        boost: 0,
         phase: 0,
-        spotColor: '#e85d3f',
-        accentColor: '#f39c42'
+        spotColor: '#e65335',
+        accentColor: '#f59c3d'
+      },
+      {
+        x: w * 0.84,
+        y: h * 0.74,
+        angle: Math.PI + 0.35,
+        speed: 1.05,
+        scale: 1.5,
+        boost: 0,
+        phase: 2.1,
+        spotColor: '#d9486b',
+        accentColor: '#f2b844'
       },
       {
         x: w * 0.82,
-        y: h * 0.72,
-        angle: Math.PI + 0.4,
-        speed: 0.9,
-        scale: 0.82,
-        phase: 2.1,
-        spotColor: '#d94f70',
-        accentColor: '#f2b84b'
-      },
-      {
-        x: w * 0.78,
         y: h * 0.22,
-        angle: Math.PI - 0.35,
-        speed: 0.82,
-        scale: 0.7,
+        angle: Math.PI - 0.28,
+        speed: 0.95,
+        scale: 1.32,
+        boost: 0,
         phase: 4.2,
-        spotColor: '#eb7a34',
-        accentColor: '#e05875'
+        spotColor: '#eb742d',
+        accentColor: '#e05272'
       }
     ];
 
-    function updateKois(time) {
-      const margin = 90;
+    function addRipple(x, y, maxRadius = 130) {
+      ripples.push({ x, y, radius: 8, maxRadius, alpha: 0.65 });
+    }
+
+    // Реакция на движение мыши/пальца по фону
+    let lastTrailTime = 0;
+    canvas.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastTrailTime > 110) {
+        lastTrailTime = now;
+        addRipple(e.clientX, e.clientY, 75);
+      }
+    });
+
+    // Клик по фону или по карпу кои
+    canvas.addEventListener('pointerdown', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      addRipple(x, y, 165);
+      burst(x, y, 28);
+
       for (const koi of kois) {
-        koi.phase += 0.08;
-        koi.x += Math.cos(koi.angle) * koi.speed;
-        koi.y += Math.sin(koi.angle) * koi.speed;
+        const dist = Math.hypot(x - koi.x, y - koi.y);
+        if (dist < 75 * koi.scale) {
+          koi.boost = 3.2;
+          koi.angle += (Math.random() - 0.5) * 0.9;
+          burst(koi.x, koi.y, 40);
+        }
+      }
+    });
+
+    function updateKois(time) {
+      const margin = 120;
+      for (const koi of kois) {
+        if (koi.boost > 0) {
+          koi.boost = Math.max(0, koi.boost - 0.06);
+        }
+        const currentSpeed = koi.speed + koi.boost;
+        koi.phase += 0.09 + koi.boost * 0.05;
+        koi.x += Math.cos(koi.angle) * currentSpeed;
+        koi.y += Math.sin(koi.angle) * currentSpeed;
+
+        if (Math.random() < 0.015 + koi.boost * 0.04) {
+          addRipple(koi.x, koi.y, 90 * koi.scale);
+        }
 
         let desiredAngle = koi.angle;
         if (koi.x < margin) desiredAngle = 0;
         else if (koi.x > w - margin) desiredAngle = Math.PI;
         else if (koi.y < margin) desiredAngle = Math.PI * 0.5;
         else if (koi.y > h - margin) desiredAngle = -Math.PI * 0.5;
-        else desiredAngle += Math.sin(time * 0.0008 + koi.phase) * 0.008;
+        else desiredAngle += Math.sin(time * 0.0009 + koi.phase) * 0.01;
 
         let diff = desiredAngle - koi.angle;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
-        koi.angle += diff * 0.03;
+        koi.angle += diff * 0.035;
 
         drawKoi(koi);
       }
     }
 
     function drawKoi(koi) {
-      const wag = Math.sin(koi.phase * 1.4);
+      const wag = Math.sin(koi.phase * 1.45);
       ctx.save();
       ctx.translate(koi.x, koi.y);
       ctx.rotate(koi.angle);
       ctx.scale(koi.scale, koi.scale);
-      ctx.globalAlpha = 0.78;
 
+      // Мягкая тень на воде
       ctx.save();
-      ctx.translate(-34, 0);
-      ctx.rotate(wag * 0.28);
-      ctx.fillStyle = 'rgba(247, 178, 194, 0.78)';
+      ctx.translate(4, 8);
+      ctx.fillStyle = 'rgba(32, 46, 58, 0.08)';
       ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-22, -18, -32, -8);
-      ctx.quadraticCurveTo(-20, 0, -32, 8);
-      ctx.quadraticCurveTo(-22, 18, 0, 0);
+      ctx.ellipse(0, 0, 38, 13, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      ctx.fillStyle = 'rgba(255, 238, 243, 0.72)';
+      ctx.globalAlpha = 0.92;
+
+      // Хвостовой плавник
+      ctx.save();
+      ctx.translate(-34, 0);
+      ctx.rotate(wag * 0.34);
+      ctx.fillStyle = 'rgba(247, 172, 190, 0.88)';
       ctx.beginPath();
-      ctx.ellipse(4, -15 + wag * 1.5, 11, 5, -0.5, 0, Math.PI * 2);
-      ctx.ellipse(4, 15 - wag * 1.5, 11, 5, 0.5, 0, Math.PI * 2);
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-24, -20, -35, -9);
+      ctx.quadraticCurveTo(-21, 0, -35, 9);
+      ctx.quadraticCurveTo(-24, 20, 0, 0);
+      ctx.fill();
+      ctx.restore();
+
+      // Боковые плавники
+      ctx.fillStyle = 'rgba(255, 236, 242, 0.85)';
+      ctx.beginPath();
+      ctx.ellipse(5, -16 + wag * 1.8, 13, 5.5, -0.55, 0, Math.PI * 2);
+      ctx.ellipse(5, 16 - wag * 1.8, 13, 5.5, 0.55, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#fffaf5';
-      ctx.strokeStyle = 'rgba(217, 100, 132, 0.25)';
-      ctx.lineWidth = 1.2;
+      // Тело карпа кои
+      ctx.fillStyle = '#fffcf8';
+      ctx.strokeStyle = 'rgba(217, 100, 132, 0.32)';
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.moveTo(36, 0);
-      ctx.bezierCurveTo(22, -15, -10, -14, -35, 0);
-      ctx.bezierCurveTo(-10, 14, 22, 15, 36, 0);
+      ctx.moveTo(38, 0);
+      ctx.bezierCurveTo(23, -16, -11, -15, -36, 0);
+      ctx.bezierCurveTo(-11, 15, 23, 16, 38, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
+      // Пятна на спинке
       ctx.fillStyle = koi.spotColor;
       ctx.beginPath();
-      ctx.ellipse(12, -3, 11, 6.5, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(13, -3, 12, 7.2, -0.2, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = koi.accentColor;
       ctx.beginPath();
-      ctx.ellipse(-11, 3, 10, 5.5, 0.25, 0, Math.PI * 2);
+      ctx.ellipse(-11, 3.5, 11, 6, 0.25, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#24303c';
+      // Золотой блик на спинке
+      ctx.fillStyle = 'rgba(255, 240, 178, 0.75)';
       ctx.beginPath();
-      ctx.arc(24, -5.5, 1.8, 0, Math.PI * 2);
-      ctx.arc(24, 5.5, 1.8, 0, Math.PI * 2);
+      ctx.ellipse(2, -5, 6, 2.2, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Глазки
+      ctx.fillStyle = '#1e2a35';
+      ctx.beginPath();
+      ctx.arc(25, -6, 2.1, 0, Math.PI * 2);
+      ctx.arc(25, 6, 2.1, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
 
-    function burst(cx = w / 2, cy = h / 2) {
+    function burst(cx = w / 2, cy = h / 2, count = 65) {
       const palette = ['#f48fb1', '#ffd54f', '#80deea', '#ce93d8', '#ff9e80', '#a5d6a7'];
-      for (let i = 0; i < 60; i++) {
-        const angle = (Math.PI * 2 * i) / 60 + Math.random() * 0.2;
-        const speed = 2 + Math.random() * 6;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = 2.2 + Math.random() * 6.5;
         particles.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.3,
-          size: 2.5 + Math.random() * 4,
+          vy: Math.sin(angle) * speed - 1.4,
+          size: 2.6 + Math.random() * 4.2,
           alpha: 1,
           decay: 0.011 + Math.random() * 0.012,
           color: palette[Math.floor(Math.random() * palette.length)]
@@ -583,6 +706,37 @@
 
     function loop(time = 0) {
       ctx.clearRect(0, 0, w, h);
+
+      // Мерцающие золотые искры
+      for (const sp of sparkles) {
+        sp.phase += sp.speed;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(sp.phase));
+        ctx.save();
+        ctx.fillStyle = `rgba(232, 185, 75, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Водные круги
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += 2.2;
+        rp.alpha -= 0.011;
+        if (rp.alpha <= 0 || rp.radius > rp.maxRadius) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.strokeStyle = `rgba(110, 206, 218, ${rp.alpha})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       updateKois(time);
 
       for (const p of petals) {
@@ -611,6 +765,7 @@
         ctx.fill();
         ctx.restore();
       }
+
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
@@ -628,7 +783,12 @@
     wishBtn.addEventListener('click', () => {
       const open = wishPanel.classList.toggle('show');
       wishBtn.textContent = open ? 'Скрыть поздравление' : 'Открыть поздравление';
-      if (open) burst(w * 0.5, h * 0.42);
+      if (open) {
+        document.body.classList.add('festive-mood');
+        burst(w * 0.5, h * 0.42, 75);
+      } else {
+        document.body.classList.remove('festive-mood');
+      }
     });
 
     const omikujiBtn = document.getElementById('omikujiBtn');
@@ -656,7 +816,27 @@
       omikujiBadge.textContent = item.tag;
       omikujiText.textContent = item.text;
       omikujiPanel.classList.add('show');
-      burst(w * 0.5, h * 0.5);
+      burst(w * 0.5, h * 0.5, 55);
+    });
+
+    const secretBtn = document.getElementById('secretBtn');
+    const secretPanel = document.getElementById('secretPanel');
+    const secretText = document.getElementById('secretText');
+
+    const secrets = [
+      'Секрет от мамы и папы: в твоём 12-м году спрятано как минимум 365 поводов для обнимашек, вкусняшек и крутых приключений! 🎁',
+      'Маленький японский секрет: если загадать желание, глядя на плывущего карпа кои, оно обязательно начнёт сбываться! 🎏',
+      'Бонус дня рождения: сегодня можно танцевать под любимые песни так громко и радостно, будто весь город светится только для тебя! 🎶✨'
+    ];
+
+    secretBtn.addEventListener('click', () => {
+      const msg = secrets[Math.floor(Math.random() * secrets.length)];
+      secretText.textContent = msg;
+      secretPanel.classList.add('show');
+      document.body.classList.add('festive-mood');
+      for (const koi of kois) koi.boost = 2.4;
+      burst(w * 0.35, h * 0.35, 45);
+      burst(w * 0.65, h * 0.45, 45);
     });
 
     const bgAudio = document.getElementById('bgAudio');
